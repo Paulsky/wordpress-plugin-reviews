@@ -123,10 +123,12 @@ msgid "Latest reviews from WordPress.org"
 msgstr ""
 
 #. translators: %d: total number of reviews
-#: public/partials/section-wdevs-wp-plugin-reviews-tab-content.php:30
+#: public/partials/section-wdevs-wp-plugin-reviews-tab-content.php:31
 #, php-format
-msgid "View all %d reviews on WordPress.org"
-msgstr ""
+msgid "View %d review on WordPress.org"
+msgid_plural "View all %d reviews on WordPress.org"
+msgstr[0] ""
+msgstr[1] ""
 
 #. Plugin Name of the plugin/theme
 msgid "WP Plugin Reviews for WooCommerce"

@@ -27,7 +27,15 @@ defined( 'ABSPATH' ) || exit;
                        target="_blank">
 						<?php 
 						/* translators: %d: total number of reviews */
-						printf( esc_html__( 'View all %d reviews on WordPress.org',  'wp-plugin-reviews-for-woocommerce' ), $total_count ); 
+						printf( 
+							esc_html( _n( 
+								'View %d review on WordPress.org', 
+								'View all %d reviews on WordPress.org', 
+								$total_count, 
+								'wp-plugin-reviews-for-woocommerce' 
+							) ), 
+							$total_count 
+						); 
 						?>
                     </a>
                 </p>

@@ -366,7 +366,7 @@ class Wdevs_WP_Plugin_Reviews_Woocommerce {
 		}
 
 		$tabs['wordpress_org_reviews'] = array(
-			'title'    => sprintf( __( 'WordPress.org Reviews (%d)', 'wp-plugin-reviews-for-woocommerce' ), $product_data['total_count'] ),
+			'title'    => sprintf( __( 'WordPress.org reviews (%d)', 'wp-plugin-reviews-for-woocommerce' ), $product_data['total_count'] ),
 			'callback' => array( $this, 'wordpress_org_reviews_tab_content' ),
 		);
 

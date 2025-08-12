@@ -127,7 +127,7 @@ class Wdevs_WP_Plugin_Reviews {
 		$plugin_woocommerce = new Wdevs_WP_Plugin_Reviews_Woocommerce( $this->get_plugin_name(), $this->get_version() );
 
 		// Product meta field hooks
-		$this->loader->add_action( 'woocommerce_product_options_general_product_data', $plugin_woocommerce, 'add_product_plugin_slug_field' );
+		$this->loader->add_action( 'woocommerce_product_options_advanced', $plugin_woocommerce, 'add_product_plugin_slug_field' );
 		$this->loader->add_action( 'woocommerce_process_product_meta', $plugin_woocommerce, 'save_product_plugin_slug_field' );
 
 		// Review filtering hooks (comments_pre_query disabled for separate tab approach)
