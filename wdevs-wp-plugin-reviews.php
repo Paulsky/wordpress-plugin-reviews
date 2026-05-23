@@ -16,15 +16,16 @@
  * Plugin Name:       WP Plugin Reviews for WooCommerce
  * Plugin URI:        https://products.wijnberg.dev/product/wordpress/plugins/wp-plugin-reviews-for-woocommerce/
  * Description:       Display WordPress.org plugin reviews directly in your WooCommerce product pages.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            Wijnberg Developments
  * Author URI:        https://wijnberg.dev/
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:       wp-plugin-reviews-for-woocommerce
  * Domain Path:       /languages
+ * Tested up to:         7.0
  * WC requires at least: 7.0.0
- * WC tested up to:      10.0.2
+ * WC tested up to:      10.7.0
  */
 
 // If this file is called directly, abort.
@@ -37,7 +38,7 @@ if ( ! defined( 'WPINC' ) ) {
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'WDEVS_WP_PLUGIN_REVIEWS_VERSION', '1.0.0' );
+define( 'WDEVS_WP_PLUGIN_REVIEWS_VERSION', '1.0.1' );
 
 /**
  * The code that runs during plugin activation.

@@ -98,7 +98,7 @@ class Wdevs_WP_Plugin_Reviews_Woocommerce {
 	 */
 	public function declare_compatibility() {
 		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
-			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', plugin_dir_path( dirname( dirname( __FILE__ ) ) ) . 'wp-plugin-reviews-for-woocommerce.php', true );
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', plugin_dir_path( dirname( dirname( __FILE__ ) ) ) . 'wdevs-wp-plugin-reviews.php', true );
 		}
 	}
 
