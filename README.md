@@ -58,7 +58,7 @@ Display WordPress.org plugin reviews directly in your WooCommerce product pages 
 For each product representing a WordPress plugin:
 
 1. Edit the product in WooCommerce
-2. In the **General** tab, find **WordPress.org Plugin Slug**
+2. In the **Advanced** tab, find **WordPress.org Plugin Slug**
 3. Enter the plugin slug (e.g., "woocommerce" for wordpress.org/plugins/woocommerce/)
 4. Save the product
 

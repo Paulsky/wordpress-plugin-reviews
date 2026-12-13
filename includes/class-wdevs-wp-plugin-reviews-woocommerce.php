@@ -98,7 +98,7 @@ class Wdevs_WP_Plugin_Reviews_Woocommerce {
 	 */
 	public function declare_compatibility() {
 		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
-			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', plugin_dir_path( dirname( dirname( __FILE__ ) ) ) . 'wdevs-wp-plugin-reviews.php', true );
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', dirname( __DIR__ ) . '/wdevs-wp-plugin-reviews.php', true );
 		}
 	}
 
@@ -264,16 +264,21 @@ class Wdevs_WP_Plugin_Reviews_Woocommerce {
 	 * @since    1.0.0
 	 */
 	public function filter_comment_metadata( $value, $object_id, $meta_key, $single ) {
-		// Only intercept rating metadata for single values
-		if ( 'rating' !== $meta_key || ! $single ) {
+		// Only intercept rating and verified metadata for single values
+		if ( ! $single || ! in_array( $meta_key, array( 'rating', 'verified' ), true ) ) {
 			return $value;
 		}
-		
+
 		// Check all cached products for this comment ID
 		$comment_ratings = $this->data_manager->get_comment_ratings();
 
 		if ( isset( $comment_ratings[ $object_id ] ) ) {
-			return $comment_ratings[ $object_id ];
+			if ( 'rating' === $meta_key ) {
+				return $comment_ratings[ $object_id ];
+			}
+
+			// Virtual WordPress.org reviews are not stored in wp_comments; prevent WC purchase verification lookup.
+			return '0';
 		}
 
 		return $value;

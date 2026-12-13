@@ -140,7 +140,8 @@ class Wdevs_WP_Plugin_Reviews_Api {
 		
 		// Suppress warnings for malformed HTML and use UTF-8 encoding
 		libxml_use_internal_errors( true );
-		$dom->loadHTML( mb_convert_encoding( $reviews_html, 'HTML-ENTITIES', 'UTF-8' ), LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
+		$encoded_html = mb_encode_numericentity( $reviews_html, array( 0x80, 0x10FFFF, 0, 0x1FFFFF ), 'UTF-8' );
+		$dom->loadHTML( $encoded_html, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
 		libxml_clear_errors();
 
 		$xpath = new DOMXPath( $dom );

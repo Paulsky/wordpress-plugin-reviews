@@ -3,8 +3,8 @@ Contributors: (this should be a list of wordpress.org userid's)
 Donate link: https://wijnberg.dev/
 Tags: comments, spam
 Requires at least: 3.0.1
-Tested up to: 7.0
-Stable tag: 1.0.1
+Tested up to: 7.2
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,15 @@ directory take precedence. For example, `/assets/screenshot-1.png` would win ove
 2. This is the second screen shot
 
 == Changelog ==
+
+= 1.0.2 =
+* Tested WordPress 7.2
+* Fixed WooCommerce HPOS compatibility declaration for the installed plugin directory
+* Fixed PHP 8.2+ deprecation warning when parsing WordPress.org reviews HTML
+* Fixed PHP warnings in WooCommerce verified owner checks for WordPress.org reviews
+* Added `Requires Plugins: woocommerce` plugin header
+* Updated product meta field tab documentation in `README.md`
+* Added GitHub Actions release workflow and build scripts
 
 = 1.0 =
 * Initial release

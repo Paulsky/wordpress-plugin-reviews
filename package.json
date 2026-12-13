@@ -1,14 +1,29 @@
 {
   "name": "wdevs-wp-plugin-reviews",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Display WordPress.org plugin reviews directly in your WooCommerce product pages.",
   "author": "Wijnberg Developments",
   "license": "GPL-2.0-or-later",
   "main": "index.js",
   "scripts": {
-    "plugin-zip": "wp-scripts plugin-zip  --webpack-src-dir=block/src --no-root-folder"
+    "format": "wp-scripts format",
+    "plugin-zip": "node scripts/build-plugin.cjs",
+    "release-notes": "node scripts/prepare-release.cjs",
+    "version:set": "node scripts/version.cjs",
+    "deploy": "npm run format && npm run plugin-zip"
   },
+  "files": [
+    "includes",
+    "languages",
+    "public",
+    "wdevs-wp-plugin-reviews.php",
+    "index.php",
+    "uninstall.php",
+    "LICENSE.txt",
+    "README.txt"
+  ],
   "devDependencies": {
-    "@wordpress/scripts": "^30.19.0"
+    "@wordpress/scripts": "^30.19.0",
+    "adm-zip": "^0.5.16"
   }
 }
